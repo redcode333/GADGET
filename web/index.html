@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>GADGET · the AI builds you a device</title>
+  <link rel="icon" href="assets/icon.png" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <img src="assets/icon.png" alt="" class="brand-mark" />
+      <div>
+        <h1>GADGET</h1>
+        <p>The AI doesn't answer. It builds you a device.</p>
+      </div>
+    </div>
+    <div class="top-actions">
+      <button id="btn-teardown" class="pill" disabled title="Explode the device into its parts">⤢ Teardown</button>
+      <button id="btn-share" class="pill" title="Copy a link that builds this gadget">🔗 Share</button>
+      <button id="btn-inspector" class="pill" title="OpenUI stream, wiring and the Inspector">⟨/⟩ Inspector</button>
+      <button id="btn-ai" class="pill ai-pill" title="Choose who designs your gadgets"><span class="ai-dot"></span><span id="ai-label">AI: offline</span></button>
+    </div>
+  </header>
+
+  <main id="stage" class="stage">
+    <div class="spot"></div>
+    <div class="desk"></div>
+    <div id="hero" class="hero">
+      <p class="eyebrow">Generative hardware, streamed in OpenUI Lang</p>
+      <h2>Ask for anything.<br /><em>Get a gadget that works.</em></h2>
+      <p class="lede">Every answer is a device that assembles itself part by part, actually works, rebuilds when you ask, and comes apart to show the code behind it.</p>
+    </div>
+    <div id="rig" class="rig">
+      <div id="device-host"></div>
+    </div>
+    <div id="shadow" class="shadow"></div>
+    <div id="status" class="status"></div>
+    <svg id="callout-lines" class="callout-lines"></svg>
+    <div id="callouts" class="callouts"></div>
+  </main>
+
+  <section class="dock">
+    <div class="chips" id="chips"></div>
+    <form id="ask" class="ask" autocomplete="off">
+      <div class="mode" id="mode">
+        <button type="button" data-mode="new" class="on">New gadget</button>
+        <button type="button" data-mode="edit" disabled>Re-engineer</button>
+      </div>
+      <input id="prompt" placeholder="I need a tea timer for green tea" />
+      <button id="go" class="go" type="submit">Build</button>
+    </form>
+    <p class="fine" id="fine"></p>
+  </section>
+
+  <aside id="inspector" class="inspector" hidden>
+    <div class="insp-head"><h3>Inspector</h3><button id="insp-close" class="pill icon">✕</button></div>
+    <div class="insp-sec"><h4>OpenUI Lang stream <span id="insp-engine"></span></h4><pre id="insp-source" class="code"></pre></div>
+    <div class="insp-sec"><h4>Wiring</h4><div id="insp-wiring"></div></div>
+    <div class="insp-sec"><h4>Checks</h4><ol id="insp-checks" class="checks"></ol></div>
+  </aside>
+
+  <dialog id="settings">
+    <form method="dialog" class="settings">
+      <h3>Who designs your gadgets</h3>
+      <p class="fine">Bring any model. OpenRouter gives you hundreds of models with one key; Ollama runs free on your own computer. Leave the key empty to use the offline designer. Your key stays in this browser and is sent only to the provider you pick.</p>
+      <label>Provider <select id="f-provider"></select></label>
+      <label>Base URL <input id="f-base" /></label>
+      <label>Model <input id="f-model" /></label>
+      <label>API key <input id="f-key" type="password" placeholder="optional" /></label>
+      <p class="fine" id="test-result"></p>
+      <div class="settings-actions"><button type="button" id="f-test" class="pill">Test connection</button><button type="button" id="f-offline" class="pill">Use offline</button><button value="cancel" class="pill">Cancel</button><button value="save" class="go">Save</button></div>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast" hidden></div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

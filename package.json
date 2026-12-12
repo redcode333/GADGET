@@ -1,0 +1,20 @@
+{
+  "name": "gadget",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "The AI doesn't answer. It builds you a device. Generative hardware streamed in OpenUI Lang.",
+  "license": "MIT",
+  "scripts": {
+    "build": "node build.mjs",
+    "dev": "node build.mjs && npx serve dist",
+    "test": "node tests/engine.test.mjs"
+  },
+  "dependencies": {
+    "@openuidev/lang-core": "latest",
+    "zod": "^4.0.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0"
+  }
+}
